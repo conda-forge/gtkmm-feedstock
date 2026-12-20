@@ -221,4 +221,5 @@ Feedstock Maintainers
 =====================
 
 * [@isuruf](https://github.com/isuruf/)
+* [@wolfv](https://github.com/wolfv/)
 
