@@ -92,6 +92,9 @@ outputs:
       - requirements:
           run:
             - pkgconf
+            # zlib.pc and expat.pc, which gtk's pkg-config modules require
+            - zlib
+            - expat
         script:
           - pkg-config --exact-version ${{ version }} gtkmm-${{ abi_version }}
           - pkg-config --exact-version ${{ version }} gdkmm-${{ abi_version }}
@@ -105,6 +108,9 @@ outputs:
       - requirements:
           run:
             - pkgconf
+            # zlib.pc and expat.pc, which gtk's pkg-config modules require
+            - zlib
+            - expat
         script:
           - pkg-config --exact-version ${{ version }} gtkmm-${{ abi_version }}
 
