@@ -38,7 +38,7 @@ outputs:
         - ${{ stdlib('c') }}
         - meson
         - ninja
-        - pkg-config
+        - pkgconf
       host:
         - gtk3
         - glibmm-2.4
@@ -76,7 +76,7 @@ outputs:
       run_exports:
         - ${{ pin_subpackage("gtkmm-" ~ abi_version, lower_bound="x.x.x", upper_bound="x") }}
       run_constraints:
-        - gtkmm ${{ version }}
+        - gtkmm ==${{ version }}
     tests:
       - package_contents:
           lib:
@@ -91,7 +91,7 @@ outputs:
             - lib/gtkmm-${{ abi_version }}/include/gtkmmconfig.h
       - requirements:
           run:
-            - pkg-config
+            - pkgconf
         script:
           - pkg-config --exact-version ${{ version }} gtkmm-${{ abi_version }}
           - pkg-config --exact-version ${{ version }} gdkmm-${{ abi_version }}
@@ -104,7 +104,7 @@ outputs:
     tests:
       - requirements:
           run:
-            - pkg-config
+            - pkgconf
         script:
           - pkg-config --exact-version ${{ version }} gtkmm-${{ abi_version }}
 
